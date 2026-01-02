@@ -1,108 +1,244 @@
-/* Reset */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: Arial, sans-serif;
-}
+/* journaling/style.css */
+    :root {
+      --cream: #f7f3ee;
+      --ink: #2e2b28;
+      --muted: #6f6a65;
+      --pink: #e6b3b3;
+      --orange: #d38b5d;
+      --orange-dull: #c07a4a;
+    }
 
-/* Header */
-.header {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 20px;
-  padding: 30px 20px;
-}
+    * {
+      box-sizing: border-box;
+    }
 
-.logo {
-  font-size: 2.5rem;
-  font-weight: bold;
-}
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.6;
+    }
 
-.line {
-  width: 80px;
-  height: 4px;
-  background: black;
-}
+    /* Top artsy gradient strip */
+    .junk-gradient {
+      height: 300px;
+      background: linear-gradient(
+        135deg,
+        var(--pink),
+        var(--orange),
+        var(--orange-dull)
+      );
+      border-bottom-left-radius: 48px;
+      border-bottom-right-radius: 48px;
+      border-top-left-radius: 480px;
+    
+    }
 
-/* Hero Section */
-.hero {
-  position: relative;
-  height: 100vh;
-  overflow: hidden;
-}
-
-/* Picture 1 — Red shape */
-.red-shape {
-  position: absolute;
-  left: -25%;
-  bottom: 60%;
+    .junk-gradient-lite {
+       position: absolute;
+  top: 120px;
   width: 120%;
-  height: 130%;
-  background: #e61919;
-  border-radius: 0 100% 0 0;
+  height: 220px;
+
+      background: radial-gradient(
+        circle at top,
+        rgba(248, 194, 153, 0.9),
+        rgba(255, 203, 203, 0.55)
+      );
+      border-radius: 20% 100% 0 0;
+      border-bottom-left-radius: 480px;
+      border-bottom-right-radius: 48px;
+      border: 30px solid transparent;
+      border-right: 10px solid transparent;
+    }
+
+
+    main {
+      max-width: 980px;
+      margin: -120px auto 0;
+      padding: 0 24px 120px;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+  height: 40vh;
+  overflow: hidden;
+    }
+
+    .hero h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 3.2rem;
+      font-weight: 400;
+      margin-bottom: 24px;
+      letter-spacing: 0.5px;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 520px;
+      margin: 0 auto 40px;
+      
+    }
+
+    .cta-group {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+    }
+
+    .btn {
+      padding: 14px 28px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .btn-primary {
+      background: var(--pink);
+      color: var(--ink);
+        border: none;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0px 30px rgb(252, 252, 252);
+    }
+
+    .btn-secondary {
+      background: var(--orange-dull);
+      color: var(--cream);
+      border: none;
+    }
+    .btn-secondary:hover { 
+        background: rgba(251, 0, 255, 0.04);
+        transform: translateY(-2px);
+        box-shadow: 0 0px 30px rgb(252, 252, 252);
+        color: var(--ink);
+    }
+    
+    /* Floating bubbles */
+    .bubbles {
+      display: flex;
+      justify-content: space-between;
+      margin: 120px 0;
+      gap: 32px;
+    }
+
+    .bubble {
+      flex: 1;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      background: radial-gradient(
+        circle at top left,
+        rgba(255,255,255,0.8),
+        rgba(255,255,255,0.35)
+      );
+      backdrop-filter: blur(6px);
+      transition: transform 0.4s ease;
+    }
+
+    .bubble:hover {
+      transform: scale(1.12);
+    }
+
+    .illustrations {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 1;
-}
-.red-shape span {
-  color: black;
-  font-size: 2.5rem;
+  justify-content: space-between;
+  gap: 48px;
+  margin: 46px auto 120px;
+  max-width: 900px;
 }
 
-/* Picture 2 — Blue circle (OVERLAPPING) */
-.blue-circle {
-  position: absolute;
-  right: 12%;
-  top: 35%;
-  width: 340px;
-  height: 340px;
-  background: #4048c9;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 2;
-  transform: translateY(-50%);
+.illustration {
+  flex: 1;
+  transition: transform 0.45s ease;
+  cursor: pointer;
 }
 
-.blue-circle span {
-  font-size: 2rem;
-  color: black;
+.illustration svg {
+  width: 100%;
+  height: auto;
 }
 
-/* Responsive */
-@media (max-width: 768px) {
-  .logo {
-    font-size: 2rem;
-  }
-
-  .blue-circle {
-    width: 250px;
-    height: 250px;
-    top: 30%;
-  }
-
-  .red-shape span,
-  .blue-circle span {
-    font-size: 1.5rem;
-  }
+.illustration path {
+  stroke: rgba(0, 0, 0, 0.05);
+  stroke-width: 1.2;
+  transition: transform 0.45s ease;
 }
 
-@media (max-width: 480px) {
-  .header {
-    flex-direction: column;
-  }
-
-  .line {
-    width: 50px;
-  }
-
-  .blue-circle {
-    right: 50%;
-    transform: translateX(50%);
-    top: 40%;
-  }
+/* Hover interaction */
+.illustration:hover {
+  transform: scale(1.62);
 }
+
+
+    /* Journal mock */
+    .journal {
+      max-width: 720px;
+      margin: 0 auto;
+      text-align: left;
+    }
+
+    .journal label {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .journal textarea {
+      width: 100%;
+      min-height: 220px;
+      padding: 28px;
+      border-radius: 24px;
+      border: none;
+      resize: none;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      line-height: 1.8;
+      background: rgba(255,255,255,0.65);
+      box-shadow: inset 0 0 0 1px rgba(0,0,0,0.06);
+      transition: box-shadow 0.3s ease, background 0.3s ease;
+    }
+
+    .journal textarea:focus {
+      outline: none;
+      background: rgba(255,255,255,0.85);
+      box-shadow:
+        inset 0 0 0 1px rgba(0,0,0,0.08),
+        0 12px 32px rgba(0,0,0,0.12);
+    }
+
+    /* Value props */
+    .values {
+      display: flex;
+      justify-content: space-between;
+      gap: 32px;
+      margin-top: 80px;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .value {
+      flex: 1;
+      box-shadow: 0 0 0 10px rgba(243, 232, 232, 0.04);
+      border-radius: 48px;
+      text-align: center;
+      background: rgb(209, 228, 234);
+      color: var(--ink);
+      font-family:cursive;
+        padding: 24px 16px;
+        transition: all 0.3s ease;
+    }
+
+    .value:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0px 30px rgb(146, 231, 255);
+      background: rgba(0, 81, 77, 0.967);
+      color: var(--cream);
+      
+    }
