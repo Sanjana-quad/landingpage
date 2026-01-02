@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Meditation App – Landing</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --air: #f6f7f5;
+      --ink: #2b2e2c;
+      --muted: #6f746f;
+
+      --sage: #9eb2a0;
+      --stone: #dadfd8;
+      --blue: #a7b9c6;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background: var(--air);
+      color: var(--ink);
+    }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      
+      padding: 120px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* Background shapes */
+    .bg-shape {
+      position: absolute;
+      z-index: 0;
+      opacity: 0.35;
+    }
+
+    .shape-sage {
+      top: -15%;
+      left: -20%;
+      width: 520px;
+    }
+
+    .shape-stone {
+      bottom: -10%;
+      right: -15%;
+      width: 600px;
+    }
+
+    .shape-blue {
+      top: 35%;
+      right: 10%;
+      width: 420px;
+    }
+
+    /* Content */
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 720px;
+      text-align: center;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.6rem;
+      font-weight: 500;
+      margin-bottom: 24px;
+      letter-spacing: 0.4px;
+    }
+
+    p {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: var(--muted);
+      max-width: 520px;
+      margin: 0 auto 48px;
+    }
+
+    .cta-group {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .btn {
+      padding: 14px 30px;
+      font-size: 0.95rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: var(--air);
+      border: none;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.12);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid rgba(0,0,0,0.18);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(0,0,0,0.04);
+    }
+
+    /* SVG styling */
+    svg {
+      width: 100%;
+      height: 100%;
+      background: rgb(246, 246, 192);
+      border-radius: 50%;
+      
+    }
+    
+
+    .growth-scene {
+  position: relative;
+  height: 380px;
+  margin-top: 120px;
+
+  width: 100vw;
+  left: 50%;
+  transform: translateX(-50%);
+
+
+  overflow: hidden;
+  
+}
+
+.scene-bg {
+  position: absolute;
+  inset: 0;
+  background: #d5f2ff;
+  opacity: 0.3;
+
+}
+.ground {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 130px;
+  z-index: 2;
+  background: yellowgreen;
+}
+.saplings {
+  position: absolute;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80%;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  z-index: 3;
+}
+.sapling {
+  width: 12px;
+  background: #7d8f7a;
+  border-radius: 6px;
+  position: relative;
+}
+
+/* leaves */
+.sapling::after {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  width: 20px;
+  height: 14px;
+  background: #9eb2a0;
+  border-radius: 50% 50% 40% 40%;
+  transform: translateX(-50%);
+}
+
+/* varied heights */
+.s1 { height: 40px; }
+.s2 { height: 55px; }
+.s3 { height: 35px; }
+.s4 { height: 65px; }
+.s5 { height: 45px; }
+
+  </style>
+</head>
+<body>
+
+  <section class="hero">
+
+    <!-- Background shapes -->
+    <div class="bg-shape shape-sage">
+      <svg viewBox="0 0 300 300">
+        <path fill="var(--sage)"
+          d="M60,-78C80,-66,98,-48,104,-26C110,-4,104,22,90,44C76,66,54,84,30,92C6,100,-20,98,-44,88C-68,78,-90,60,-98,36C-106,12,-100,-18,-86,-40C-72,-62,-50,-76,-26,-88C-2,-100,22,-108,60,-78Z"
+          transform="translate(150 150)" />
+      </svg>
+    </div>
+
+    <div class="bg-shape shape-stone">
+      <svg viewBox="0 0 300 300">
+        <path fill="var(--stone)"
+          d="M48,-66C66,-54,86,-44,94,-28C102,-12,98,10,88,30C78,50,62,68,42,78C22,88,-2,90,-26,86C-50,82,-74,72,-88,52C-102,32,-106,2,-96,-24C-86,-50,-62,-72,-36,-82C-10,-92,18,-90,48,-66Z"
+          transform="translate(150 150)" />
+      </svg>
+    </div>
+
+    <div class="bg-shape shape-blue">
+      <svg viewBox="0 0 300 300">
+        <path fill="var(--blue)"
+          d="M58,-70C78,-58,96,-40,102,-18C108,4,102,30,88,50C74,70,52,84,28,90C4,96,-22,94,-44,84C-66,74,-84,56,-92,34C-100,12,-98,-14,-86,-36C-74,-58,-52,-76,-28,-86C-4,-96,22,-98,58,-70Z"
+          transform="translate(150 150)" />
+      </svg>
+    </div>
+
+    <!-- Content -->
+    <div class="hero-content">
+      <h1>A quieter way to begin again.</h1>
+      <p>
+        Short, guided moments of calm for minds that feel overwhelmed.
+      </p>
+
+      <div class="cta-group">
+        <button class="btn btn-primary">Start a calm session</button>
+        <button class="btn btn-secondary">See how it works</button>
+      </div>
+
+      <section class="growth-scene">
+  <!-- uneven ground -->
+  <svg class="ground" viewBox="0 0 1200 120" preserveAspectRatio="none">
+    <path
+      d="M0,60 C150,80 300,40 450,55 600,70 750,30 900,50 1050,70 1200,45 1200,45 L1200,120 L0,120 Z"
+      fill="yellow"
+    />
+  </svg>
+
+<!-- background image layer -->
+  <div class="scene-bg"></div>
+  <!-- saplings -->
+  <div class="saplings">
+    <div class="sapling s1"></div>
+    <div class="sapling s2"></div>
+    <div class="sapling s3"></div>
+    <div class="sapling s4"></div>
+    <div class="sapling s5"></div>
+  </div>
+
+</section>
+    </div>
+
+  </section>
+
+</body>
+</html>
