@@ -1,0 +1,108 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+/* Header */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 30px 20px;
+}
+
+.logo {
+  font-size: 2.5rem;
+  font-weight: bold;
+}
+
+.line {
+  width: 80px;
+  height: 4px;
+  background: black;
+}
+
+/* Hero Section */
+.hero {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Picture 1 — Red shape */
+.red-shape {
+  position: absolute;
+  left: -25%;
+  bottom: 60%;
+  width: 120%;
+  height: 130%;
+  background: #e61919;
+  border-radius: 0 100% 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+}
+.red-shape span {
+  color: black;
+  font-size: 2.5rem;
+}
+
+/* Picture 2 — Blue circle (OVERLAPPING) */
+.blue-circle {
+  position: absolute;
+  right: 12%;
+  top: 35%;
+  width: 340px;
+  height: 340px;
+  background: #4048c9;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  transform: translateY(-50%);
+}
+
+.blue-circle span {
+  font-size: 2rem;
+  color: black;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .logo {
+    font-size: 2rem;
+  }
+
+  .blue-circle {
+    width: 250px;
+    height: 250px;
+    top: 30%;
+  }
+
+  .red-shape span,
+  .blue-circle span {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .header {
+    flex-direction: column;
+  }
+
+  .line {
+    width: 50px;
+  }
+
+  .blue-circle {
+    right: 50%;
+    transform: translateX(50%);
+    top: 40%;
+  }
+}
